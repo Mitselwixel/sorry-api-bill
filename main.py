@@ -28,7 +28,8 @@ def self_check(text: str) -> None:
 
 def main() -> int:
     self_check(ENTRY)
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    # An empty env value is as good as unset; fall back to the default.
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.txt")
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
